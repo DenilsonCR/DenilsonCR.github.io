@@ -33,7 +33,7 @@ function setLang(l) {
 const q = new URLSearchParams(location.search).get('lang');
 let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
 const pick = [q, saved].find(v => v === 'en' || v === 'es');
-setLang(pick || ((navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'));
+setLang(pick || 'en'); // inglés por defecto
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
 /* ---------- Línea de tiempo y paneles inclinados ---------- */
