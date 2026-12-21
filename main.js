@@ -70,7 +70,11 @@ function flip() {
     const r = s.getBoundingClientRect();
     const enter = clamp((r.top - vh * .6) / (vh * .4), 0, 1), leave = clamp((vh * .3 - r.bottom) / (vh * .3), 0, 1);
     const k = enter + leave;
-    s.style.transform = k ? `perspective(1200px) translateY(${enter * 60}px) translateZ(${-k * 120}px) rotateX(${enter * 16 - leave * 12}deg)` : '';
+    if (!k) { s.style.transform = ''; s.style.opacity = '1'; return; }
+    // las secciones altas giran menos y desde su borde, para que el título no salga disparado
+    const tall = Math.min(1, vh * .9 / r.height);
+    s.style.transformOrigin = enter >= leave ? '50% 0' : '50% 100%';
+    s.style.transform = `perspective(1200px) translateY(${enter * 36}px) translateZ(${-k * 60}px) rotateX(${(enter * 8 - leave * 6) * tall}deg)`;
     s.style.opacity = String(1 - k * .9);
   });
 }

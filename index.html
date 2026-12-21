@@ -107,7 +107,7 @@
 (function () {
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var feat = document.querySelector('.feat');
-  document.querySelectorAll('.row,.tl li,.stack,.contact h2,.mail,.sec>p').forEach(function (el, n, all) {
+  document.querySelectorAll('.sec>h2,.row,.tl li,.stack,.mail,.sec>p').forEach(function (el, n, all) {
     var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
     el.style.setProperty('--d', Math.min(sib, 5) * 80 + 'ms'); el.classList.add('rv');
   });
