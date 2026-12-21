@@ -5,120 +5,115 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Denilson Quesada Chaves | Web and database developer</title>
 <meta name="description" content="Portfolio of Denilson Quesada Chaves, Systems Engineering student at the Universidad Nacional de Costa Rica. Web applications and databases.">
-<meta name="theme-color" content="#12040a">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <a class="skip" href="#projects" data-i18n="skip">Skip to projects</a>
-<canvas id="scene" aria-hidden="true"></canvas>
 
-<header class="top">
-  <a class="brand" href="#top" aria-label="Denilson Quesada Chaves">DQ</a>
-  <nav aria-label="Main">
-    <a href="#about" data-i18n="nav_about">About</a>
-    <a href="#projects" data-i18n="nav_projects">Projects</a>
-    <a href="#path" data-i18n="nav_path">Path</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="es" aria-pressed="false">ES</button>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero" aria-labelledby="name">
-    <h1 id="name">
-      <span class="line"><span>Denilson</span></span>
-      <span class="line"><span><em>Quesada Chaves</em></span></span>
-    </h1>
-    <p class="lead" data-i18n="lead">Systems Engineering student building web applications and the databases behind them.</p>
-    <p class="where" data-i18n="where">Universidad Nacional de Costa Rica, seventh semester.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects" data-i18n="cta_projects">See my projects</a>
-      <a class="btn" href="#contact" data-i18n="cta_contact">Write to me</a>
+<div class="page">
+  <header class="side">
+    <div class="side-top">
+      <h1><a href="#top">Denilson Quesada Chaves</a></h1>
+      <p class="role" data-i18n="role">Web and database developer</p>
+      <p class="tagline" data-i18n="tagline">I build web applications and the databases behind them, from the data model to the interface.</p>
+      <nav aria-label="Main">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#path" data-i18n="nav_path">Background</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
     </div>
-  </section>
+    <div class="side-bottom">
+      <ul class="social">
+        <li><a href="https://github.com/DenilsonCR" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:denilson.dequech@gmail.com" data-i18n="email">Email</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </header>
 
-  <section id="about" class="block about" aria-labelledby="about-h">
-    <h2 id="about-h" data-i18n="about_h">I learn by building the whole thing.</h2>
-    <div class="about-body">
-      <p data-i18n="about_p">I am in my seventh semester of Systems Engineering at the Universidad Nacional de Costa Rica and I recently finished a diploma in Application Programming. Each project I take on goes from the data model to the interface, so I understand how every layer fits together.</p>
-      <dl class="stack">
+  <main id="top">
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h" data-i18n="about_h">About</h2>
+      <p data-i18n="about_p1">I am in my seventh semester of Systems Engineering at the Universidad Nacional de Costa Rica and recently finished a diploma in Application Programming.</p>
+      <p data-i18n="about_p2">I like to own a project end to end: modelling the data, writing the backend, building the interface and putting it online. My latest work is a real estate platform that is live in production and deploys itself.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="proj-h">
+      <h2 id="proj-h" data-i18n="proj_h">Projects</h2>
+
+      <article class="feature">
+        <a class="shot" href="https://tecnocasascr.com" target="_blank" rel="noopener" aria-label="Tecno Casas, tecnocasascr.com">
+          <img src="img/tecnocasas/home.png" width="1440" height="900" alt="Home page of Tecno Casas with the search form over a volcano landscape" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <h3><a href="https://tecnocasascr.com" target="_blank" rel="noopener">Tecno Casas</a></h3>
+          <p data-i18n="tc_p">Real estate platform for houses and farms in Costa Rica, live at tecnocasascr.com. Visitors search, save favorites, compare properties and contact the agency on WhatsApp, in Spanish or English and with prices in colones and dollars. The owner publishes from a private admin panel. Every push runs the tests and deploys to production.</p>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Vite</li><li>GitHub Actions</li></ul>
+          <p class="links">
+            <a href="https://tecnocasascr.com" target="_blank" rel="noopener" data-i18n="tc_live">Visit the site</a>
+            <a href="https://github.com/DenilsonCR/tecnocasas-cr" target="_blank" rel="noopener" data-i18n="tc_repo">Project details</a>
+          </p>
+        </div>
+      </article>
+
+      <ol class="list">
+        <li>
+          <h3><a href="https://github.com/DenilsonCR/CitaMatch" target="_blank" rel="noopener">CitaMatch</a></h3>
+          <p data-i18n="p1">A dating app that connects people through their taste in music, food and sports. It turns user activity into SQL statistics and hands specialized tasks, such as face login and message moderation, to external APIs.</p>
+          <ul class="tags"><li>PHP</li><li>MVC</li><li>MySQL</li><li>JavaScript</li></ul>
+        </li>
+        <li>
+          <h3><a href="https://github.com/DenilsonCR/Proyecto-Bases-Spotify" target="_blank" rel="noopener">Spotify Replica</a></h3>
+          <p data-i18n="p2">A web application inspired by Spotify with two sides: customers browse music, build playlists and choose a subscription plan, while administrators manage the catalog and users and read reports.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>SQL Server</li><li>Thymeleaf</li></ul>
+        </li>
+        <li>
+          <h3><a href="https://github.com/DenilsonCR/Proyecto-SO" target="_blank" rel="noopener">Operating System Simulator</a></h3>
+          <p data-i18n="p3">A simulation in C of the core of an operating system: process scheduling with FCFS and Round Robin, I/O blocking, Buddy memory, NRU paging and work distributed across machines, shown live in the terminal.</p>
+          <ul class="tags"><li>C</li><li>Linux</li><li>pthreads</li><li>PVM</li></ul>
+        </li>
+        <li>
+          <h3><a href="https://github.com/CarlosRTRT/Proyecto-Programacion-IV-Restaurante" target="_blank" rel="noopener">Restaurant System</a></h3>
+          <p data-i18n="p4">A team project for the Programming IV course: a restaurant management system built collaboratively and merged into one central repository.</p>
+          <ul class="tags"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="path" aria-labelledby="path-h">
+      <h2 id="path-h" data-i18n="path_h">Background</h2>
+      <dl class="rows">
+        <div><dt>Universidad Nacional de Costa Rica</dt><dd data-i18n="s2">Systems Engineering, seventh semester.</dd></div>
+        <div><dt data-i18n="s1_t">Application Programming</dt><dd data-i18n="s1">Diploma, completed.</dd></div>
+      </dl>
+      <h3 class="sub" data-i18n="skills_h">Tools</h3>
+      <dl class="rows">
         <div><dt data-i18n="st_back">Backend</dt><dd>PHP, Laravel, Node.js, Java with Spring Boot, C</dd></div>
         <div><dt data-i18n="st_front">Frontend</dt><dd>JavaScript, Next.js, React, Vue, Angular</dd></div>
         <div><dt data-i18n="st_db">Databases</dt><dd>MySQL, MariaDB, SQL Server</dd></div>
-        <div><dt data-i18n="st_tools">Tools</dt><dd>Git, GitHub, VS Code</dd></div>
+        <div><dt data-i18n="st_tools">Workflow</dt><dd>Git, GitHub, GitHub Actions, VS Code</dd></div>
       </dl>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects" class="block projects-sec" aria-labelledby="proj-h">
-    <h2 id="proj-h" data-i18n="proj_h">Selected projects</h2>
-    <ol class="projects">
-      <li class="project">
-        <div class="p-main">
-          <h3><a href="https://github.com/DenilsonCR/CitaMatch" target="_blank" rel="noopener">CitaMatch</a></h3>
-          <p data-i18n="p1">A dating app that connects people through their taste in music, food and sports. It turns user activity into SQL statistics and hands specialized tasks, such as face login and message moderation, to external APIs.</p>
-          <a class="code" href="https://github.com/DenilsonCR/CitaMatch" target="_blank" rel="noopener" data-i18n="code">View the code</a>
-        </div>
-        <ul class="p-stack"><li>PHP</li><li>MVC</li><li>MySQL</li><li>JavaScript</li></ul>
-        <div class="plate" aria-hidden="true"><i class="orb"></i><b>CitaMatch</b><span>PHP, MVC and MySQL</span></div>
-      </li>
-      <li class="project">
-        <div class="p-main">
-          <h3><a href="https://github.com/DenilsonCR/Proyecto-Bases-Spotify" target="_blank" rel="noopener">Spotify Replica</a></h3>
-          <p data-i18n="p2">A web application inspired by Spotify with two sides: customers browse music, build playlists and choose a subscription plan, while administrators manage the catalog and users and read reports.</p>
-          <a class="code" href="https://github.com/DenilsonCR/Proyecto-Bases-Spotify" target="_blank" rel="noopener" data-i18n="code">View the code</a>
-        </div>
-        <ul class="p-stack"><li>Java</li><li>Spring Boot</li><li>SQL Server</li><li>Thymeleaf</li></ul>
-        <div class="plate" aria-hidden="true"><i class="orb"></i><b>Spotify Replica</b><span>Spring Boot and SQL Server</span></div>
-      </li>
-      <li class="project">
-        <div class="p-main">
-          <h3><a href="https://github.com/DenilsonCR/Proyecto-SO" target="_blank" rel="noopener">Operating System Simulator</a></h3>
-          <p data-i18n="p3">A simulation in C of the core of an operating system: process scheduling with FCFS and Round Robin, I/O blocking, Buddy memory, NRU paging and work distributed across machines, shown live in the terminal.</p>
-          <a class="code" href="https://github.com/DenilsonCR/Proyecto-SO" target="_blank" rel="noopener" data-i18n="code">View the code</a>
-        </div>
-        <ul class="p-stack"><li>C</li><li>Linux</li><li>pthreads</li><li>PVM</li></ul>
-        <div class="plate" aria-hidden="true"><i class="orb"></i><b>OS Simulator</b><span>Scheduling, memory, PVM</span></div>
-      </li>
-      <li class="project">
-        <div class="p-main">
-          <h3><a href="https://github.com/CarlosRTRT/Proyecto-Programacion-IV-Restaurante" target="_blank" rel="noopener">Restaurant System</a></h3>
-          <p data-i18n="p4">A team project for the Programming IV course: a restaurant management system built collaboratively and merged into one central repository.</p>
-          <a class="code" href="https://github.com/CarlosRTRT/Proyecto-Programacion-IV-Restaurante" target="_blank" rel="noopener" data-i18n="code">View the code</a>
-        </div>
-        <ul class="p-stack"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
-        <div class="plate" aria-hidden="true"><i class="orb"></i><b>Restaurant System</b><span>Laravel team project</span></div>
-      </li>
-    </ol>
-  </section>
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" data-i18n="contact_h">Contact</h2>
+      <p data-i18n="contact_p">Have a question, an idea or a project in mind? Send me an email.</p>
+      <p><a class="mail" href="mailto:denilson.dequech@gmail.com">denilson.dequech@gmail.com</a></p>
+    </section>
 
-  <section id="path" class="block path" aria-labelledby="path-h">
-    <h2 id="path-h" data-i18n="path_h">Where I am coming from</h2>
-    <ol class="steps">
-      <li><h3 data-i18n="s1_t">Application Programming</h3><p data-i18n="s1_p">Diploma, completed.</p></li>
-      <li><h3 data-i18n="s2_t">Systems Engineering</h3><p data-i18n="s2_p">Universidad Nacional, seventh semester.</p></li>
-      <li><h3 data-i18n="s3_t">Projects built</h3><p data-i18n="s3_p">CitaMatch, a Spotify replica and an OS simulator.</p></li>
-    </ol>
-  </section>
+    <footer class="foot"><p data-i18n="foot">Designed and built by Denilson Quesada Chaves.</p></footer>
+  </main>
+</div>
 
-  <section id="contact" class="block contact" aria-labelledby="contact-h">
-    <h2 id="contact-h" data-i18n="contact_h">Let us talk.</h2>
-    <p data-i18n="contact_p">Have a question, an idea or a project in mind? Send me an email.</p>
-    <a class="mail" href="mailto:denilson.dequech@gmail.com">denilson.dequech@gmail.com</a>
-    <p class="links"><a href="https://github.com/DenilsonCR" target="_blank" rel="noopener">GitHub</a></p>
-  </section>
-</main>
-
-<footer class="foot"><p data-i18n="foot">Designed and built by Denilson Quesada Chaves.</p></footer>
-
-<script type="module" src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
