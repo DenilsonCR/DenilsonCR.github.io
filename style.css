@@ -100,4 +100,6 @@ h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
   .stack,.tl li{grid-template-columns:5.5rem 1fr}
   .phone{right:0}
 }
-@media(prefers-reduced-motion:reduce){.js .frame,.js .phone{opacity:1;transform:none}.js .frame img{clip-path:none}.aurora i{animation:none}[data-tilt]{transform:none}.sec{will-change:auto}}
+.js .rv:not(.in){opacity:0;transform:perspective(900px) translateY(44px) rotateX(16deg);transition:none}
+.js .rv.in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),background .3s,padding .3s}
+@media(prefers-reduced-motion:reduce){.js .rv:not(.in){opacity:1;transform:none}.js .frame,.js .phone{opacity:1;transform:none}.js .frame img{clip-path:none}.aurora i{animation:none}[data-tilt]{transform:none}.sec{will-change:auto}}

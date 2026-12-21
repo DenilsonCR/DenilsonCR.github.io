@@ -103,23 +103,36 @@
 </div>
 
 <script>
-// Entrada de las imágenes de Tecno Casas: independiente del resto, para que nunca se quede oculta
+// Entradas animadas: independientes de Three.js y repetibles. Al salir por completo de pantalla se reinician y vuelven a animarse al regresar.
 (function () {
-  var f = document.querySelector('.feat'); if (!f) return;
-  var done = false, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var feat = document.querySelector('.feat');
+  document.querySelectorAll('.row,.tl li,.stack,.contact h2,.mail,.sec>p').forEach(function (el, n, all) {
+    var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--d', Math.min(sib, 5) * 80 + 'ms'); el.classList.add('rv');
+  });
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv')); if (feat) items.push(feat);
+  function show(el, on) {
+    if (on === el.classList.contains('in')) return;
+    if (!on) { el.classList.remove('in'); if (el === feat) { clearTimeout(el._t); var p = el.querySelector('.phone'); if (p) p.classList.remove('float'); } return; }
+    void el.offsetWidth; // fija el estado inicial antes de animar
+    requestAnimationFrame(function () {
+      el.classList.add('in');
+      if (el === feat) { clearTimeout(el._t); el._t = setTimeout(function () { var p = el.querySelector('.phone'); if (p) p.classList.add('float'); }, 2600); }
+    });
+  }
   function chk() {
-    if (done) return;
-    var r = f.getBoundingClientRect(), h = innerHeight;
-    if (rm || (r.top < h * .62 && r.bottom > h * .2)) {
-      done = true; void f.offsetWidth; // fija el estado inicial antes de animar
-      requestAnimationFrame(function () {
-        f.classList.add('in');
-        setTimeout(function () { var p = f.querySelector('.phone'); if (p) p.classList.add('float'); }, 2600);
-      });
-    }
+    var h = innerHeight;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (rm) return show(el, true);
+      var enter = el === feat ? r.top < h * .62 && r.bottom > h * .2 : r.top < h * .88 && r.bottom > h * .1;
+      var out = r.bottom < 0 || r.top > h;
+      if (enter) show(el, true); else if (out) show(el, false);
+    });
   }
   addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); addEventListener('load', chk);
-  chk(); setInterval(chk, 400);
+  chk(); setInterval(chk, 300);
 })();
 </script>
 <script type="module" src="main.js"></script>

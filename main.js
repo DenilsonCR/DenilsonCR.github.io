@@ -94,11 +94,12 @@ async function initPlanet() {
   const N = 3200, pos = new Float32Array(N * 3), gold = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = gold * i; pos.set([Math.cos(a) * r * R, y * R, Math.sin(a) * r * R], i * 3); }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  globe.add(new THREE.Points(dg, new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { px: { value: renderer.getPixelRatio() } },
-    vertexShader: 'uniform float px;varying float v;void main(){v=dot(normalize(normalMatrix*position),vec3(0.,0.,1.));gl_PointSize=px*(1.2+2.2*max(v,0.));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying float v;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(.96,.64,.69,mix(.05,.85,smoothstep(-.15,.85,v)));}'
-  })));
+  const dotMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, uniforms: { px: { value: renderer.getPixelRatio() }, soft: { value: 0 } },
+    vertexShader: 'uniform float px;uniform float soft;varying float v;void main(){v=dot(normalize(normalMatrix*position),vec3(0.,0.,1.));gl_PointSize=px*(1.2+2.2*max(v,0.))*(1.+soft*1.8);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'uniform float soft;varying float v;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float edge=1.-smoothstep(.5-.03-soft*.47,.5,d);gl_FragColor=vec4(.96,.64,.69,mix(.05,.85,smoothstep(-.15,.85,v))*edge*(1.-soft*.3));}'
+  });
+  globe.add(new THREE.Points(dg, dotMat));
   system.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.12, 64, 64), new THREE.ShaderMaterial({
     transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
     vertexShader: 'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -146,7 +147,7 @@ async function initPlanet() {
   draw = function (dt, snap) {
     t0 += dt;
     const sy = scrollY, max = Math.max(1, document.documentElement.scrollHeight - h);
-    const k = clamp(sy / (h * .9), 0, 1), kk = k * k * (3 - 2 * k);
+    const k = clamp(sy / (h * 1.4), 0, 1), kk = k * k * (3 - 2 * k);
     // el planeta nace en la ventana (.stage) y, al bajar, se centra y crece como fondo
     const r = stage.getBoundingClientRect(), wpp = 2 * halfH / h;
     const ax = ((r.left + r.width / 2) / w - .5) * 2 * halfH * (w / h), ay = -((r.top + r.height / 2) / h - .5) * 2 * halfH;
@@ -162,7 +163,7 @@ async function initPlanet() {
     arcs.forEach(a => { const f = ((t0 * .22 + a.off) % 1.6); a.line.geometry.setDrawRange(0, Math.floor(Math.min(f, 1) * 73)); a.line.material.opacity = f > 1 ? Math.max(0, .7 - (f - 1) * 1.2) : .7; });
     orbiters.forEach(o => { o.a += o.v * dt * (1 + kk * 2.5); o.s.position.set(Math.cos(o.a) * o.r, 0, Math.sin(o.a) * o.r); });
     canvas.style.opacity = String(1 - kk * .72);
-    const b = Math.round(kk * 3); if (b !== blurPx) { blurPx = b; canvas.style.filter = b ? `blur(${b}px)` : ''; }
+    dotMat.uniforms.soft.value = kk; orbiters.forEach(o => { o.s.material.opacity = 1 - kk * .55; });
     renderer.render(scene, camera);
   };
   layout();
