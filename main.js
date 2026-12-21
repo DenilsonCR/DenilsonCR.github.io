@@ -75,7 +75,7 @@ function flip() {
     const tall = Math.min(1, vh * .9 / r.height);
     s.style.transformOrigin = enter >= leave ? '50% 0' : '50% 100%';
     s.style.transform = `perspective(1200px) translateY(${enter * 36}px) translateZ(${-k * 60}px) rotateX(${(enter * 8 - leave * 6) * tall}deg)`;
-    s.style.opacity = String(1 - k * .9);
+    s.style.opacity = String(Math.max(0, 1 - k));
   });
 }
 

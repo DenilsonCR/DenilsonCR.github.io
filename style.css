@@ -36,8 +36,8 @@ nav a:hover,nav a.on{color:var(--ink)}nav a:hover::before,nav a.on::before{width
 
 .wrap{overflow-x:clip}
 main{perspective:1400px;padding-bottom:4rem}
-.stage{position:relative;height:clamp(22rem,78svh,46rem)}
-.coords{position:absolute;left:0;bottom:-2.8rem;will-change:transform,opacity;font:400 .8rem var(--mono);color:var(--mut)}
+.stage{position:relative;height:100svh;min-height:30rem}
+.coords{position:absolute;left:0;bottom:6rem;will-change:transform,opacity;font:400 .8rem var(--mono);color:var(--mut)}
 .coords::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--red);margin-right:.6rem;box-shadow:0 0 0 4px rgba(240,80,91,.25)}
 .sec{margin-bottom:clamp(4.5rem,11vh,7rem);will-change:transform,opacity}
 h2{font:500 .8rem var(--mono);color:var(--red);margin-bottom:1.6rem;letter-spacing:.02em}
