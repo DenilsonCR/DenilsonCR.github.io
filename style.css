@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}
 /* estructura */
 .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(17rem,24rem) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);max-width:78rem;margin:auto;padding:0 clamp(1.25rem,5vw,3rem)}
 aside{position:sticky;top:0;align-self:start;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(3rem,10vh,6rem) 0 2rem}
-h1{font-family:"Unbounded",var(--sans);font-size:clamp(1.55rem,2.5vw,2rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(1.35rem,2.4vw,2rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
 .role{margin-top:.9rem;font-size:1.15rem;font-weight:500}
 .bio{margin-top:.8rem;color:var(--mut);max-width:22rem}
 nav{margin-top:2.6rem;display:grid;gap:.9rem;font:500 .85rem var(--mono);color:var(--mut)}
@@ -94,6 +94,7 @@ h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
 @keyframes float{50%{transform:translateZ(40px) translateY(-10px)}}
 @media(max-width:860px){
   .wrap{display:block}
+  h1{font-size:min(7vw,1.9rem)}
   aside{position:static;height:auto;padding:3rem 0 0;gap:1.5rem}nav{display:none}
   .stage{height:62svh;min-height:20rem}
   .stack,.tl li{grid-template-columns:5.5rem 1fr}
