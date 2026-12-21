@@ -154,8 +154,9 @@ async function initPlanet() {
     const k = clamp(sy / (h * 1.4), 0, 1), kk = k * k * (3 - 2 * k);
     // el planeta nace en la ventana (.stage) y, al bajar, se centra y crece como fondo
     const r = stage.getBoundingClientRect(), wpp = 2 * halfH / h;
-    const ax = ((r.left + r.width / 2) / w - .5) * 2 * halfH * (w / h), ay = -((r.top + r.height / 2) / h - .5) * 2 * halfH;
-    const s0 = Math.min(r.width, r.height) * .5 * wpp / 3.7;
+    const sh = Math.min(r.height * .78, 736); // tamaño y posición de la ventana original del planeta (78% de la pantalla)
+    const ax = ((r.left + r.width / 2) / w - .5) * 2 * halfH * (w / h), ay = -((r.top + sh / 2) / h - .5) * 2 * halfH;
+    const s0 = Math.min(r.width, sh) * .5 * wpp / 3.7;
     const tx = ax * (1 - kk), ty = ay * (1 - kk), ts = s0 + (1.5 - s0) * kk;
     const e = snap ? 1 : .12;
     sm.x += (tx - sm.x) * e; sm.y += (ty - sm.y) * e; sm.s += (ts - sm.s) * e;
