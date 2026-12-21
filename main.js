@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const ES = {
   role: 'Desarrollador web y de bases de datos',
   bio: 'Estudiante de Ingeniería en Sistemas en la Universidad Nacional de Costa Rica. Construyo aplicaciones web y las bases de datos que las sostienen.',
-  coords: 'San José, Costa Rica',
+  coords: 'Costa Rica',
   about_p1: 'Estoy en el séptimo semestre de Ingeniería en Sistemas y terminé hace poco un diplomado en Programación de Aplicaciones Informáticas. Modelo los datos, escribo el backend, construyo la interfaz y lo publico.',
   about_p2: 'Mi trabajo más reciente es una plataforma inmobiliaria que está en producción y se despliega sola.',
   tc_more: 'Más información',
@@ -14,7 +14,6 @@ const ES = {
   lead: 'Construyo aplicaciones web y las bases de datos que las sostienen, desde el modelo de datos hasta la interfaz.',
   where: 'Estudiante de Ingeniería en Sistemas en la Universidad Nacional de Costa Rica.',
   cta_projects: 'Ver mis proyectos', cta_contact: 'Escríbeme',
-  coords: 'Trabajando desde San José, Costa Rica',
   about_h: 'Me gusta llevar un proyecto desde el modelo de datos hasta el despliegue.',
   about_p: 'Estoy en el séptimo semestre de Ingeniería en Sistemas y terminé hace poco un diplomado en Programación de Aplicaciones Informáticas. Modelo los datos, escribo el backend, construyo la interfaz y lo publico. Mi trabajo más reciente es una plataforma inmobiliaria que está en producción y se despliega sola.',
   st_back: 'Backend', st_front: 'Frontend', st_db: 'Bases de datos', st_tools: 'Flujo de trabajo',
@@ -57,6 +56,11 @@ document.querySelectorAll('[data-tilt]').forEach(el => {
   el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * k + 'deg'); el.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * k * .7) + 'deg'); });
   el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
 });
+
+// Entrada animada de las imágenes de Tecno Casas
+const feat = document.querySelector('.feat');
+if (reduce) feat.classList.add('in');
+else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); setTimeout(() => feat.querySelector('.phone').classList.add('float'), 2600); } }), { threshold: .35 }).observe(feat);
 
 // Menú: sección activa
 const links = [...document.querySelectorAll('nav a')];

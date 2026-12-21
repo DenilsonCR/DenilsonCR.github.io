@@ -80,7 +80,18 @@ h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
 /* [data-tilt] */
 [data-tilt]{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 
+
 .feat .devices{margin-right:1rem}
+/* entrada de las imágenes: el marco se levanta en 3D, la captura se descubre de arriba a abajo y el celular entra de lado */
+.frame,.phone{opacity:0}
+.frame{transform:perspective(1100px) translateY(70px) rotateX(24deg) rotateY(-14deg) scale(.9);transform-origin:50% 100%}
+.frame img{clip-path:inset(0 0 100% 0)}
+.phone{transform:translate3d(90px,40px,40px) rotateY(-38deg) rotate(6deg);transform-origin:100% 100%}
+.feat.in .frame{opacity:1;transform:none;transition:opacity .6s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.feat.in .frame img{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.65,0,.2,1) .5s}
+.feat.in .phone{opacity:1;transform:translateZ(40px);transition:opacity .6s ease 1.1s,transform 1.2s cubic-bezier(.2,.9,.25,1.15) 1.1s}
+.feat.in .phone.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateZ(40px) translateY(-10px)}}
 @media(max-width:860px){
   .wrap{display:block}
   aside{position:static;height:auto;padding:3rem 0 0;gap:1.5rem}nav{display:none}
@@ -88,4 +99,4 @@ h3{font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
   .stack,.tl li{grid-template-columns:5.5rem 1fr}
   .phone{right:0}
 }
-@media(prefers-reduced-motion:reduce){.aurora i{animation:none}[data-tilt]{transform:none}.sec{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.frame,.phone{opacity:1;transform:none}.frame img{clip-path:none}.aurora i{animation:none}[data-tilt]{transform:none}.sec{will-change:auto}}
