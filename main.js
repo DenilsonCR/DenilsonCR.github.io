@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+// Three.js se carga aparte: si la red falla, el resto del sitio sigue funcionando
 
 // Idioma: el inglés es el texto del HTML; el español vive aquí
 const ES = {
@@ -57,18 +57,6 @@ document.querySelectorAll('[data-tilt]').forEach(el => {
   el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
 });
 
-// Entrada animada de las imágenes de Tecno Casas: arranca cuando la tarjeta ya es visible (no antes, para que no se pierda)
-const feat = document.querySelector('.feat');
-let featDone = false;
-function featCheck() {
-  if (featDone) return;
-  const r = feat.getBoundingClientRect();
-  if (reduce || (r.top < innerHeight * .62 && r.bottom > innerHeight * .2)) {
-    featDone = true; feat.classList.add('in');
-    if (!reduce) setTimeout(() => feat.querySelector('.phone').classList.add('float'), 2600);
-  }
-}
-
 // Menú: sección activa
 const links = [...document.querySelectorAll('nav a')];
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-35% 0px -55% 0px' });
@@ -89,9 +77,10 @@ function flip() {
 
 // Planeta: empieza en su ventana y al bajar se convierte en el fondo
 const canvas = document.getElementById('scene'), stage = document.querySelector('.stage');
-let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+let THREE = null, renderer = null;
 let draw = () => {};
-if (renderer) {
+async function initPlanet() {
+  try { THREE = await import('three'); renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
   try { await Promise.race([document.fonts.load('500 36px Geist'), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
   const R = 1.9, DEG = Math.PI / 180, FOV = 38, CAMZ = 11;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -177,17 +166,18 @@ if (renderer) {
     renderer.render(scene, camera);
   };
   layout();
+  if (reduce) draw(0, true);
 }
 
 const coordsEl = document.querySelector('.coords');
 function frame(snap) {
-  featCheck();
   root.style.setProperty('--p', clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(3));
   if (!reduce) flip();
-  if (!reduce) { // la ubicación baja más lento que el contenido y se desvanece
-    const sy = scrollY; coordsEl.style.transform = `translateY(${(sy * .45).toFixed(1)}px)`; coordsEl.style.opacity = String(clamp(1 - sy / (innerHeight * .55), 0, 1));
+  if (!reduce) { // la ubicación sube más rápido que el contenido y desaparece antes de que aparezca el texto
+    const sy = scrollY; coordsEl.style.transform = `translateY(${(-sy * .5).toFixed(1)}px)`; coordsEl.style.opacity = String(clamp(1 - sy / (innerHeight * .05), 0, 1));
   }
 }
 const clock2 = performance.now(); let last = clock2;
 if (reduce) { frame(); draw(0, true); addEventListener('scroll', () => { frame(); draw(0, true); }, { passive: true }); addEventListener('resize', () => draw(0, true)); }
 else (function loop(now) { requestAnimationFrame(loop); const dt = Math.min((now - last) / 1000, .05); last = now; if (document.hidden) return; frame(); draw(dt); })(clock2);
+initPlanet();

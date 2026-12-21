@@ -6,6 +6,7 @@
 <title>Denilson Quesada Chaves | Web and database developer</title>
 <meta name="description" content="Portfolio of Denilson Quesada Chaves, Systems Engineering student at the Universidad Nacional de Costa Rica. Web applications and databases.">
 <meta name="theme-color" content="#0b090a">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +102,26 @@
   </main>
 </div>
 
+<script>
+// Entrada de las imágenes de Tecno Casas: independiente del resto, para que nunca se quede oculta
+(function () {
+  var f = document.querySelector('.feat'); if (!f) return;
+  var done = false, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function chk() {
+    if (done) return;
+    var r = f.getBoundingClientRect(), h = innerHeight;
+    if (rm || (r.top < h * .62 && r.bottom > h * .2)) {
+      done = true; void f.offsetWidth; // fija el estado inicial antes de animar
+      requestAnimationFrame(function () {
+        f.classList.add('in');
+        setTimeout(function () { var p = f.querySelector('.phone'); if (p) p.classList.add('float'); }, 2600);
+      });
+    }
+  }
+  addEventListener('scroll', chk, { passive: true }); addEventListener('resize', chk); addEventListener('load', chk);
+  chk(); setInterval(chk, 400);
+})();
+</script>
 <script type="module" src="main.js"></script>
 </body>
 </html>
