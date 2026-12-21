@@ -172,9 +172,13 @@ if (renderer) {
   layout();
 }
 
+const coordsEl = document.querySelector('.coords');
 function frame(snap) {
   root.style.setProperty('--p', clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(3));
   if (!reduce) flip();
+  if (!reduce) { // la ubicación baja más lento que el contenido y se desvanece
+    const sy = scrollY; coordsEl.style.transform = `translateY(${(sy * .45).toFixed(1)}px)`; coordsEl.style.opacity = String(clamp(1 - sy / (innerHeight * .55), 0, 1));
+  }
 }
 const clock2 = performance.now(); let last = clock2;
 if (reduce) { frame(); draw(0, true); addEventListener('scroll', () => { frame(); draw(0, true); }, { passive: true }); addEventListener('resize', () => draw(0, true)); }

@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}
 /* estructura */
 .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(17rem,24rem) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);max-width:78rem;margin:auto;padding:0 clamp(1.25rem,5vw,3rem)}
 aside{position:sticky;top:0;align-self:start;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(3rem,10vh,6rem) 0 2rem}
-h1{font-size:clamp(2.2rem,4vw,3rem);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+h1{font-family:"Unbounded",var(--sans);font-size:clamp(1.55rem,2.5vw,2rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .role{margin-top:.9rem;font-size:1.15rem;font-weight:500}
 .bio{margin-top:.8rem;color:var(--mut);max-width:22rem}
 nav{margin-top:2.6rem;display:grid;gap:.9rem;font:500 .85rem var(--mono);color:var(--mut)}
@@ -37,7 +37,7 @@ nav a:hover,nav a.on{color:var(--ink)}nav a:hover::before,nav a.on::before{width
 .wrap{overflow-x:clip}
 main{perspective:1400px;padding-bottom:4rem}
 .stage{position:relative;height:clamp(22rem,78svh,46rem)}
-.coords{position:absolute;left:0;bottom:1.2rem;font:400 .8rem var(--mono);color:var(--mut)}
+.coords{position:absolute;left:0;bottom:-2.8rem;will-change:transform,opacity;font:400 .8rem var(--mono);color:var(--mut)}
 .coords::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--red);margin-right:.6rem;box-shadow:0 0 0 4px rgba(240,80,91,.25)}
 .sec{margin-bottom:clamp(4.5rem,11vh,7rem);will-change:transform,opacity}
 h2{font:500 .8rem var(--mono);color:var(--red);margin-bottom:1.6rem;letter-spacing:.02em}
